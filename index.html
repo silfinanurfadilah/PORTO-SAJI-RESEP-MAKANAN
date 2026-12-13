@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saji – Portofolio UI/UX Silfina Nur Fadilah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== VARIABEL WARNA ===== */
+      :root {
+        --cream: #FCF7E6;
+        --ink: #09191F;
+        --brown: #a65111;
+        --honey: #ddaa00;
+        --olive: #7c5d3d;
+        --slate: #85aaaa;
+        --berry: #173f4e;
+        --sh: 6px 6px 0 var(--ink);
+      }
+      /* ===== RESET & DASAR ===== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.6;
+        background-image: radial-gradient(rgba(9, 25, 31, 0.12) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+      }
+      h1,
+      h2,
+      h3,
+      .disp {
+        font-family: "Lato", "Segoe UI", Arial, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      /* ===== SIDEBAR / NAVIGASI ===== */
+      .side {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 210px;
+        background: var(--berry);
+        color: var(--cream);
+        border-right: 3px solid var(--ink);
+        padding: 24px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 50;
+      }
+      .logo {
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        padding: 8px;
+        margin-bottom: 18px;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      .logo img {
+        width: 100%;
+        display: block;
+      }
+      .side a {
+        color: var(--cream);
+        text-decoration: none;
+        font-weight: 700;
+        padding: 10px 12px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        transition: 0.2s;
+      }
+      .side a b {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--honey);
+        color: var(--ink);
+        font-size: 12px;
+      }
+      .side a:hover,
+      .side a.on {
+        border-color: var(--ink);
+        background: var(--honey);
+        color: var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .side a:hover b,
+      .side a.on b {
+        background: var(--ink);
+        color: var(--honey);
+      }
+      .side small {
+        margin-top: auto;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      main {
+        margin-left: 210px;
+      }
+      @media (max-width: 900px) {
+        .side {
+          position: sticky;
+          width: auto;
+          bottom: auto;
+          flex-direction: row;
+          overflow-x: auto;
+          padding: 10px;
+          border-right: 0;
+          border-bottom: 3px solid var(--ink);
+        }
+        .logo,
+        .side small {
+          display: none;
+        }
+        .side a {
+          white-space: nowrap;
+          padding: 8px 12px;
+        }
+        main {
+          margin-left: 0;
+        }
+      }
+      .pad {
+        padding: 70px 6vw;
+        max-width: 1100px;
+      }
+      /* ===== HERO / INTRO ===== */
+      .hero {
+        min-height: 92vh;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 40px;
+        align-items: center;
+        padding: 60px 6vw;
+        max-width: 1200px;
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .hero h1 {
+        font-size: clamp(56px, 10vw, 130px);
+        text-transform: uppercase;
+      }
+      .hl {
+        background: var(--honey);
+        padding: 0 0.12em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        border: 3px solid var(--ink);
+        display: inline-block;
+        transform: rotate(-2deg);
+        box-shadow: var(--sh);
+      }
+      .note {
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 16px;
+        padding: 18px 20px;
+        transform: rotate(1.5deg);
+        max-width: 440px;
+        margin: 26px 0;
+        font-size: 17px;
+      }
+      .btn {
+        display: inline-block;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--honey);
+        border: 3px solid var(--ink);
+        border-radius: 40px;
+        padding: 12px 26px;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: 0.15s;
+        margin: 0 8px 8px 0;
+      }
+      .btn.w {
+        background: #F3F7F7;
+      }
+      .btn:hover {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 var(--ink);
+      }
+      .stick {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: var(--brown);
+        color: #fff;
+        border: 3px solid var(--ink);
+        font-weight: 800;
+        font-size: 13px;
+        line-height: 1.2;
+        transform: rotate(12deg);
+        box-shadow: 4px 4px 0 var(--ink);
+        animation: wob 4s ease-in-out infinite alternate;
+      }
+      @keyframes wob {
+        to {
+          transform: rotate(-8deg);
+        }
+      }
+      .herophone {
+        position: relative;
+        justify-self: center;
+      }
+      .herophone .stick {
+        top: -20px;
+        right: -40px;
+      }
+      .phone {
+        width: 240px;
+        border: 4px solid var(--ink);
+        border-radius: 34px;
+        background: #000;
+        overflow: hidden;
+        box-shadow: 10px 10px 0 var(--ink);
+        aspect-ratio: 9/19;
+      }
+      /* Layar di dalam HP: proporsi asli, bisa di-scroll */
+      .phone .shot {
+        height: 100%;
+        overflow-y: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        scrollbar-width: thin;
+        scrollbar-color: var(--honey) transparent;
+      }
+      .phone .shot::-webkit-scrollbar {
+        width: 4px;
+      }
+      .phone .shot::-webkit-scrollbar-thumb {
+        background: var(--honey);
+        border-radius: 4px;
+      }
+      .phone img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .phone .ph {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+      }
+      /* ===== INFO PROYEK ===== */
+      .card-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 18px;
+        background: #F3F7F7;
+        overflow: hidden;
+        margin: 0 6vw 30px;
+        max-width: 1000px;
+      }
+      .card-meta div {
+        padding: 16px 18px;
+        border-right: 3px solid var(--ink);
+      }
+      .card-meta div:last-child {
+        border: 0;
+      }
+      .card-meta small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--olive);
+        font-weight: 700;
+      }
+      .card-meta b {
+        font-size: 18px;
+      }
+      /* ===== JUDUL TIAP TAHAP ===== */
+      .sh {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 12px;
+      }
+      .step {
+        flex: none;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--brown);
+        color: #fff;
+        border: 3px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        display: grid;
+        place-items: center;
+        font:
+          800 30px "Lato",
+          sans-serif;
+      }
+      .sh h2 {
+        font-size: clamp(34px, 6vw, 60px);
+      }
+      .tag {
+        display: inline-block;
+        border: 2px solid var(--ink);
+        border-radius: 30px;
+        padding: 2px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--slate);
+        vertical-align: middle;
+        margin-left: 6px;
+        letter-spacing: 0.06em;
+      }
+      .lead {
+        max-width: 620px;
+        margin: 0 0 30px 88px;
+        font-size: 17px;
+      }
+      @media (max-width: 600px) {
+        .lead {
+          margin-left: 0;
+        }
+      }
+      /* ===== BAND WARNA & FRAME GAMBAR ===== */
+      .band {
+        background: var(--honey);
+        border-block: 3px solid var(--ink);
+      }
+      .band.b {
+        background: var(--berry);
+        color: var(--cream);
+      }
+      .frame {
+        position: relative;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 18px;
+        background: #F3F7F7;
+        padding: 10px;
+        transform: rotate(-0.6deg);
+      }
+      .frame::before,
+      .frame::after {
+        content: "";
+        position: absolute;
+        top: -14px;
+        width: 80px;
+        height: 26px;
+        background: rgba(221, 170, 0, 0.75);
+        border: 2px solid var(--ink);
+        z-index: 2;
+      }
+      .frame::before {
+        left: 30px;
+        transform: rotate(-6deg);
+      }
+      .frame::after {
+        right: 30px;
+        transform: rotate(5deg);
+      }
+      .shot {
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: zoom-in;
+      }
+      .shot img {
+        width: 100%;
+        display: block;
+      }
+      .shot.fg {
+        cursor: default;
+      }
+      .shot iframe {
+        width: 100%;
+        height: 600px;
+        border: 0;
+        display: block;
+        background: #F3F7F7;
+      }
+      .phone .shot iframe {
+        height: 100%;
+      }
+      .ph {
+        display: grid;
+        place-items: center;
+        text-align: center;
+        min-height: 200px;
+        padding: 14px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--olive);
+        background: repeating-linear-gradient(45deg, #fff 0 12px, #F4E3AC 12px 24px);
+        border: 2px dashed var(--olive);
+        border-radius: 10px;
+      }
+      /* ===== KARTU, STICKY NOTE & BOX ===== */
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+        margin-top: 34px;
+      }
+      .sticky {
+        padding: 22px 20px;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 6px;
+        font-size: 15px;
+        transition: 0.2s;
+      }
+      .sticky:nth-child(1) {
+        background: #ECD073;
+        transform: rotate(-1.5deg);
+      }
+      .sticky:nth-child(2) {
+        background: #BCD0D0;
+        transform: rotate(1.2deg);
+      }
+      .sticky:nth-child(3) {
+        background: #D6AF92;
+        transform: rotate(-0.8deg);
+      }
+      .sticky:hover {
+        transform: rotate(0) translateY(-6px);
+      }
+      .sticky h4 {
+        font: 800 13px "Roboto";
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .box {
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .box h4 {
+        font: 800 13px "Roboto";
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--brown);
+        margin-bottom: 8px;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 5px;
+      }
+      /* ===== DEFINE: PROBLEM STATEMENT & HMW ===== */
+      .ps {
+        font:
+          800 clamp(24px, 4vw, 40px)/1.3 "Lato",
+          sans-serif;
+        letter-spacing: -0.01em;
+      }
+      .ps mark {
+        background: var(--honey);
+        padding: 0 0.15em;
+        border-radius: 4px;
+      }
+      .hmw {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .hmw div {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 60px;
+        padding: 12px 26px 12px 12px;
+        transition: 0.2s;
+      }
+      .hmw div:hover {
+        transform: translateX(10px);
+      }
+      .hmw b {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--berry);
+        color: var(--honey);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+      .chips span {
+        display: inline-block;
+        margin: 4px 6px 0 0;
+        padding: 5px 16px;
+        border: 2px solid var(--ink);
+        border-radius: 30px;
+        background: var(--honey);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      /* ===== IDEATE: ACCORDION ===== */
+      details {
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        border-radius: 18px;
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 18px 24px;
+        font:
+          800 22px "Lato",
+          sans-serif;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "+";
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--honey);
+        border: 2px solid var(--ink);
+        display: grid;
+        place-items: center;
+        transition: 0.3s;
+      }
+      details[open] summary {
+        background: var(--honey);
+        border-bottom: 3px solid var(--ink);
+      }
+      details[open] summary::after {
+        content: "–";
+        background: #F3F7F7;
+      }
+      .dbody {
+        padding: 22px;
+      }
+      .sw {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .sw span {
+        flex: 1 1 110px;
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        padding: 34px 10px 10px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      /* ===== PROTOTYPE: DERETAN LAYAR ===== */
+      .stag {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        padding: 20px 6vw 40px;
+        align-items: flex-start;
+      }
+      .stag .phone {
+        flex: none;
+        width: 200px;
+      }
+      .stag .phone:nth-child(even) {
+        margin-top: 50px;
+      }
+      /* ===== TEST: CHECKLIST, FEEDBACK, SKOR ===== */
+      .chk {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 2px dashed var(--olive);
+      }
+      .chk i {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border: 3px solid var(--ink);
+        border-radius: 8px;
+        background: #BCD0D0;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 800;
+      }
+      .chk span {
+        flex: 1;
+      }
+      .chk em {
+        font-style: normal;
+        font-size: 13px;
+        color: var(--olive);
+      }
+      .bubble {
+        position: relative;
+        background: #F3F7F7;
+        border: 3px solid var(--ink);
+        border-radius: 20px 20px 20px 4px;
+        padding: 16px 20px;
+        box-shadow: var(--sh);
+        margin-bottom: 18px;
+        font-style: italic;
+      }
+      .score {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: var(--honey);
+        border: 3px solid var(--ink);
+        box-shadow: var(--sh);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font:
+          800 38px "Lato",
+          sans-serif;
+        transform: rotate(-8deg);
+        line-height: 1;
+      }
+      .score small {
+        display: block;
+        font: 700 12px "Roboto";
+      }
+      .ba {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .ba em {
+        display: block;
+        font-style: normal;
+        font-weight: 800;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      /* ===== PROFIL & FOOTER ===== */
+      .chef {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .chef .frame {
+        width: 170px;
+        flex: none;
+        transform: rotate(3deg);
+      }
+      .chef a {
+        color: var(--ink);
+        font-weight: 700;
+        margin-right: 14px;
+      }
+      footer {
+        background: var(--ink);
+        color: var(--cream);
+        text-align: center;
+        padding: 50px 20px 24px;
+        overflow: hidden;
+      }
+      footer b {
+        display: block;
+        font:
+          800 clamp(50px, 13vw, 170px)/1 "Lato",
+          sans-serif;
+        color: var(--honey);
+        text-transform: uppercase;
+      }
+      /* ===== ANIMASI MUNCUL & LIGHTBOX ===== */
+      .rv {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.7s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      #lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(9, 25, 31, 0.92);
+        display: none;
+        place-items: center;
+        z-index: 200;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+      #lb.on {
+        display: grid;
+      }
+      #lb img {
+        max-width: 100%;
+        max-height: 100%;
+        border: 3px solid var(--ink);
+        border-radius: 12px;
+      }
+      /* ===== GALERI & CAPTION ===== */
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 22px;
+        margin-top: 26px;
+      }
+      .cap {
+        font-weight: 700;
+        font-size: 14px;
+        margin: 10px 4px 0;
+      }
+      .cap small {
+        font-weight: 400;
+        color: var(--olive);
+      }
+
+      /* ===== PALET LENGKAP UI KIT ===== */
+      .pal h4 { font: 900 13px "Lato", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; margin: 22px 0 8px; }
+      .pal div { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+      .pal span { border: 2px solid var(--ink); border-radius: 12px; padding: 24px 6px 6px; font: 700 10px "Lato", sans-serif; line-height: 1.3; }
+      @media (max-width: 700px) { .pal div { grid-template-columns: repeat(3, 1fr); } }
+
+      /* ===== TICKER ===== */
+      .tick { background: var(--brown); color: var(--cream); border-block: 3px solid var(--ink); overflow: hidden; white-space: nowrap; padding: 12px 0; margin: 10px 0 30px; transform: rotate(-1deg); }
+      .tick div { display: inline-block; animation: tk 30s linear infinite; font: 900 26px "Lato", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
+      .tick span { color: var(--honey); margin: 0 22px; }
+      @keyframes tk { to { transform: translateX(-50%); } }
+
+      /* ===== BARIS GESER (lanjutan wawancara) ===== */
+      .hrow { display: flex; gap: 34px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 6px 28px; scrollbar-width: thin; scrollbar-color: var(--brown) transparent; }
+      .hrow > div { flex: none; width: min(84vw, 600px); scroll-snap-align: start; }
+
+      .strip-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
+      .strip-h h3 { font: 900 clamp(22px, 3.4vw, 32px) "Lato", sans-serif; }
+      .strip-h small { font: 700 14px "Roboto", sans-serif; color: var(--olive); margin-left: 8px; }
+      .arrows { display: flex; gap: 10px; flex: none; }
+      .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: var(--honey); color: var(--ink); font: 900 20px "Lato", sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: 0.15s; }
+      .arrows button:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    </style>
+  </head>
+  <body>
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="side">
+      <div class="logo"><img src="img/logo.png" alt="Logo Saji" /></div>
+      <a href="#top"><b>★</b>Intro</a><a href="#empathize"><b>1</b>Bahan</a
+      ><a href="#define"><b>2</b>Takaran</a><a href="#ideate"><b>3</b>Racik</a
+      ><a href="#prototype"><b>4</b>Masak</a><a href="#test"><b>5</b>Cicip</a>
+      <small>Portofolio UI/UX<br />Silfina Nur Fadilah</small>
+    </aside>
+
+    <main>
+      <!-- ===== HERO / INTRO ===== -->
+      <header class="hero" id="top">
+        <div>
+          <h1><span class="hl">Saji</span></h1>
+          <p
+            style="
+              font:
+                900 clamp(22px, 3.4vw, 38px) &quot;Lato&quot;,
+                sans-serif;
+              margin-top: 22px;
+              letter-spacing: 0.14em;
+              text-transform: uppercase;
+            "
+          >
+            Resep Hemat
+          </p>
+          <div class="note">
+            <b>Masak terukur, hemat biaya setiap hari.</b> Aplikasi mobile untuk menulis, mencari, dan
+            memasak resep masakan hemat dengan mudah.
+          </div>
+          <a class="btn" href="#prototype">Lihat Prototype →</a
+          ><a class="btn w" href="#empathize">Proses Desain</a>
+        </div>
+        <div class="herophone">
+          <div class="stick">UI/UX<br />Case<br />Study</div>
+          <div class="phone">
+            <div class="shot" data-src="img/hero-1.jpg" data-label="Beranda Saji"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== INFO PROYEK ===== -->
+      <div class="card-meta rv">
+        <div><small>Periode</small><b>Okt–Des 2026</b></div>
+        <div><small>Riset & uji</small><b>4 narasumber · 2 penguji</b></div>
+        <div><small>Alat dapur</small><b>Figma · FigJam</b></div>
+        <div><small>Peran</small><b>UI/UX Designer</b></div>
+      </div>
+
+      <div class="tick"><div id="tk"></div></div>
+
+      <!-- ===== KENAPA SAJI ===== -->
+      <section class="pad rv">
+        <div class="box">
+          <h4>Kenapa Saji?</h4>
+          <p style="font-size: 19px">Banyak orang kesulitan memasak hemat karena takaran dan langkah resep kurang jelas, porsi sulit disesuaikan, dan modal, alat, serta bahan terbatas. Saji membantu menghitung takaran dan biaya per porsi secara otomatis, mencari resep sesuai alat dan bahan yang dimiliki, dan memandu memasak lewat suara.</p>
+          <div class="chips" style="margin-top: 12px">
+            <span>Takaran & biaya otomatis</span><span>Resep sesuai alat & bahan</span><span>Mode masak suara</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 1. EMPATHIZE (Bahan-bahan) ===== -->
+      <section class="band" id="empathize">
+        <div class="pad">
+          <div class="sh rv">
+            <div class="step">1</div>
+            <h2>Bahan-bahan <span class="tag">EMPATHIZE</span></h2>
+          </div>
+          <p class="lead rv">
+            Memahami kebutuhan dan frustrasi pengguna lewat wawancara dengan 4 narasumber: Mutya
+            Yuwan R., Dewi, Sunarti, dan Rosida (Oktober 2026).
+          </p>
+          <div class="gal">
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/wawancara-1.jpg" data-label="Wawancara Mutya"></div>
+              </div>
+              <p class="cap">Mutya Yuwan R. <small>· mahasiswa, 19 th</small></p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/wawancara-2.jpg" data-label="Wawancara Dewi"></div>
+              </div>
+              <p class="cap">Dewi <small>· ibu rumah tangga</small></p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div
+                  class="shot"
+                  data-src="img/wawancara-3.jpg"
+                  data-label="Wawancara Sunarti"
+                ></div>
+              </div>
+              <p class="cap">Sunarti <small>· penulis resep</small></p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div
+                  class="shot"
+                  data-src="img/wawancara-4.jpg"
+                  data-label="Wawancara Rosida"
+                ></div>
+              </div>
+              <p class="cap">Rosida</p>
+            </div>
+          </div>
+          <details style="margin-top: 30px" class="rv">
+            <summary>Lanjutan wawancara (pertanyaan 5–8)</summary>
+            <div class="dbody">
+              <div class="gal" style="margin-top: 0">
+                <div class="shot" data-src="img/wawancara-5.jpg" data-label="Lanjutan 1"></div>
+                <div class="shot" data-src="img/wawancara-6.jpg" data-label="Lanjutan 2"></div>
+                <div class="shot" data-src="img/wawancara-7.jpg" data-label="Lanjutan 3"></div>
+                <div class="shot" data-src="img/wawancara-8.jpg" data-label="Lanjutan 4"></div>
+              </div>
+            </div>
+          </details>
+          <div class="cols">
+            <div class="sticky rv">
+              <h4>Insight 1</h4>
+              Sulit menemukan resep yang cocok dengan bahan dan alat terbatas, terutama di kost.
+            </div>
+            <div class="sticky rv">
+              <h4>Insight 2</h4>
+              Takaran dan langkah di banyak resep kurang jelas, sehingga masakan sering gagal.
+            </div>
+            <div class="sticky rv">
+              <h4>Insight 3</h4>
+              Porsi resep umumnya besar dan sulit disesuaikan, sehingga bahan terbuang.
+            </div>
+          </div>
+          <div class="box rv" style="margin-top: 40px">
+            <h4>Metodologi Riset</h4>
+            <ul>
+              <li><b>Wawancara:</b> 4 narasumber, 2 sesi pertanyaan (latar belakang &amp; kebiasaan memasak)</li>
+              <li><b>Analisis:</b> affinity diagram (insight, observasi, main problem)</li>
+              <li><b>Kompetitor:</b> Cookpad, Yummy App, Dapur Umamy</li>
+            </ul>
+          </div>
+          <div class="rv" style="margin-top: 50px">
+            <div class="strip-h">
+              <h3>User persona, analisis &amp; kompetitor</h3>
+              <div class="arrows">
+                <button type="button" class="arr" data-row="hrowP" data-d="-1" aria-label="Sebelumnya">←</button>
+                <button type="button" class="arr" data-row="hrowP" data-d="1" aria-label="Berikutnya">→</button>
+              </div>
+            </div>
+            <div class="hrow" id="hrowP" style="align-items: flex-start">
+              <div>
+                <div class="frame"><div class="shot" data-src="img/persona.jpg" data-label="User Persona"></div></div>
+                <p class="cap">User Persona <small>· profil pengguna</small></p>
+              </div>
+              <div>
+                <div class="frame"><div class="shot" data-src="img/affinity.jpg" data-label="Affinity diagram"></div></div>
+                <p class="cap">Analisis <small>· Insight, Observation, Main Problem</small></p>
+              </div>
+              <div>
+                <div class="frame"><div class="shot" data-src="img/kompetitor.jpg" data-label="Competitive analysis"></div></div>
+                <p class="cap">Competitive Analysis <small>· Cookpad, Yummy App, Dapur Umamy</small></p>
+              </div>
+            </div>
+          </div>
+          <details style="margin-top: 30px" class="rv">
+            <summary>Board FigJam lengkap (interaktif)</summary>
+            <div class="dbody">
+              <div class="shot" data-src="img/empathize-board.jpg" data-label="Board FigJam"></div>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>User Journey Map</summary>
+            <div class="dbody">
+              <div class="shot" data-src="img/journey-map.jpg" data-label="User Journey Map"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== 2. DEFINE (Takaran Masalah) ===== -->
+      <section id="define">
+        <div class="pad">
+          <div class="sh rv">
+            <div class="step">2</div>
+            <h2>Takaran Masalah <span class="tag">DEFINE</span></h2>
+          </div>
+          <p class="lead rv">Merumuskan masalah inti dari hasil wawancara dan analisis.</p>
+          <p class="ps rv">
+            <mark>Pembaca dan penulis resep rumahan</mark> membutuhkan takaran, porsi, dan biaya
+            yang jelas dan bisa disesuaikan, karena resep yang ada sering tidak akurat dan sulit
+            diikuti, sehingga masakan gagal dan bahan terbuang.
+          </p>
+          <h3 class="rv" style="margin: 34px 0 0; font-size: 26px">How Might We</h3>
+          <div class="hmw rv" style="margin-top: 16px">
+            <div>
+              <b>1</b>Bagaimana kita memudahkan pengguna memasak dengan jumlah porsi yang sesuai
+              kebutuhan, dari satu orang sampai puluhan?
+            </div>
+            <div>
+              <b>2</b>Bagaimana kita membantu pengguna merasa yakin bahwa takaran bumbu sudah tepat
+              sehingga rasa masakan tetap pas?
+            </div>
+            <div>
+              <b>3</b>Bagaimana kita membantu pengguna dengan alat, bahan, dan modal terbatas tetap
+              bisa memasak dengan hasil yang memuaskan?
+            </div>
+            <div>
+              <b>4</b>Bagaimana kita memudahkan penulis resep membagikan resepnya dengan takaran dan
+              langkah yang jelas, di sela kesibukan memasak?
+            </div>
+            <div>
+              <b>5</b>Bagaimana kita memudahkan pengguna menemukan dan membaca resep yang sesuai
+              kebutuhan dengan cepat dan nyaman, termasuk saat sedang memasak?
+            </div>
+            <div>
+              <b>6</b>Bagaimana kita membantu penulis resep merasa dihargai dan melihat dampak
+              resepnya bagi orang lain?
+            </div>
+          </div>
+          <div class="box rv" style="margin-top: 34px">
+            <h4>Prioritas Fitur</h4>
+            <p>Dipilih lewat matriks Impact vs Effort (lihat bagian Ideate).</p>
+            <div class="chips">
+              <span>Pengatur porsi & biaya otomatis</span><span>Takaran gram & sendok</span
+              ><span>Filter alat, bahan, biaya</span><span>Mode masak suara</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3. IDEATE (Meracik Ide) ===== -->
+      <section class="band" id="ideate">
+        <div class="pad">
+          <div class="sh rv">
+            <div class="step">3</div>
+            <h2>Meracik Ide <span class="tag">IDEATE</span></h2>
+          </div>
+          <p class="lead rv">
+            Dari brainstorming kasar sampai struktur aplikasi. Klik tiap bagian untuk membuka.
+          </p>
+          <details open class="rv">
+            <summary>Brainstorming (How Might We & Ideation)</summary>
+            <div class="dbody">
+              <div class="gal" style="margin: 0">
+                <div class="shot" data-src="img/hmw-1.jpg" data-label="HMW 1"></div>
+                <div class="shot" data-src="img/hmw-2.jpg" data-label="HMW 2"></div>
+                <div class="shot" data-src="img/hmw-3.jpg" data-label="HMW 3"></div>
+                <div class="shot" data-src="img/hmw-4.jpg" data-label="HMW 4"></div>
+                <div class="shot" data-src="img/hmw-5.jpg" data-label="HMW 5"></div>
+                <div class="shot" data-src="img/hmw-6.jpg" data-label="HMW 6"></div>
+              </div>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>Voting & Alasan Memilih</summary>
+            <div class="dbody">
+              <div
+                class="shot"
+                data-src="img/voting.jpg"
+                data-label="Prioritization Idea: Impact vs Effort"
+              ></div>
+              <div class="box" style="margin-top: 14px; box-shadow: none">
+                <h4>Kenapa memilih ide ini?</h4>
+                <p>Fitur dipilih dari kuadran Impact tinggi dan Effort rendah pada matriks, karena paling menjawab masalah utama pengguna (takaran, porsi, dan biaya yang tidak jelas) dan masih realistis dikerjakan dalam waktu proyek.</p>
+              </div>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>Wireframe (sketsa low-fidelity)</summary>
+            <div class="dbody">
+              <div
+                class="shot"
+                data-src="img/wireframe.jpg"
+                data-label="Sketsa wireframe 7 layar"
+              ></div>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>Wireflow / User Flow</summary>
+            <div class="dbody">
+              <div class="shot" data-src="img/wireflow.jpg" data-label="Wireflow"></div>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>Information Architecture</summary>
+            <div class="dbody">
+              <div class="gal" style="margin: 0">
+                <div class="box" style="box-shadow: none">
+                  <h4>Pembaca (belum masuk)</h4>
+                  <ul>
+                    <li>Splash → Beranda</li>
+                    <li>Cari &amp; filter resep</li>
+                    <li>Detail resep → Mode masak</li>
+                    <li>Koleksi, Tulis, Statistik, Profil → gerbang "Masuk untuk…" → Masuk / Daftar / Lupa kata sandi</li>
+                  </ul>
+                </div>
+                <div class="box" style="box-shadow: none">
+                  <h4>Pengguna login</h4>
+                  <ul>
+                    <li>Semua akses pembaca</li>
+                    <li>Koleksi resep favorit</li>
+                    <li>Selesai memasak → ulasan &amp; foto</li>
+                    <li>Profil &amp; pengaturan akun</li>
+                  </ul>
+                </div>
+                <div class="box" style="box-shadow: none">
+                  <h4>Penulis resep</h4>
+                  <ul>
+                    <li>Semua akses pengguna login</li>
+                    <li>Tulis resep (bahan, langkah, rekam suara)</li>
+                    <li>Statistik penulis (dilihat, disimpan, dimasak, rating)</li>
+                    <li>Komentar &amp; foto hasil masak pembaca</li>
+                  </ul>
+                </div>
+              </div>
+              <p style="margin-top: 14px; font-size: 13px; color: var(--olive)">Navigasi bawah: Beranda · Tulis · Statistik · Koleksi · Profil</p>
+            </div>
+          </details>
+          <details class="rv">
+            <summary>UI Kit</summary>
+            <div class="dbody">
+              <div class="shot" data-src="img/uikit.jpg" data-label="UI Kit dari Figma"></div>
+              <p style="margin-top: 14px">
+                <b>Tipografi:</b> Lato Bold (heading) · Roboto Medium/Regular/Light (body)
+              </p>
+              <div class="pal" id="pal"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== 4. PROTOTYPE (Mulai Memasak) ===== -->
+      <section class="band b" id="prototype">
+        <div class="pad" style="padding-bottom: 10px">
+          <div class="sh rv">
+            <div class="step">4</div>
+            <h2>Mulai Memasak <span class="tag">PROTOTYPE</span></h2>
+          </div>
+          <p class="lead rv">
+            Prototype high-fidelity di Figma, lengkap dengan semua frame per alur peran (pembaca, pengguna login, penulis). Klik gambar untuk zoom.
+          </p>
+        </div>
+        <div class="pad" style="padding-top: 0">
+          <div class="gal" style="grid-template-columns: 1fr; gap: 40px; margin-top: 0">
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-1.jpg" data-label="Pembaca (belum masuk) · Splash, Beranda, Filter & gerbang masuk"></div>
+              </div>
+              <p class="cap">1. Pembaca (belum masuk) · Splash, Beranda, Filter & gerbang masuk</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-2.jpg" data-label="Masuk, Daftar & Lupa Kata Sandi"></div>
+              </div>
+              <p class="cap">2. Masuk, Daftar & Lupa Kata Sandi</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-3.jpg" data-label="Pengguna login (Pembaca) · Beranda, Filter, Koleksi & Profil"></div>
+              </div>
+              <p class="cap">3. Pengguna login (Pembaca) · Beranda, Filter, Koleksi & Profil</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-4.jpg" data-label="Penulis · Beranda, Koleksi & Profil Penulis"></div>
+              </div>
+              <p class="cap">4. Penulis · Beranda, Koleksi & Profil Penulis</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-5.jpg" data-label="Detail Resep, Mode Masak Suara & Ulasan"></div>
+              </div>
+              <p class="cap">5. Detail Resep, Mode Masak Suara & Ulasan</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-6.jpg" data-label="Tulis Resep (bahan, langkah, rekam suara)"></div>
+              </div>
+              <p class="cap">6. Tulis Resep (bahan, langkah, rekam suara)</p>
+            </div>
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/proto-7.jpg" data-label="Statistik Penulis · rating, grafik harian & komentar"></div>
+              </div>
+              <p class="cap">7. Statistik Penulis · rating, grafik harian & komentar</p>
+            </div>
+          </div>
+        </div>
+        <div class="pad" style="padding-top: 0">
+          <a class="btn" href="https://www.figma.com/design/nqjlwTuC1tADaBIduBYfKX/Untitled?node-id=0-1&t=lU69NKu8JP82i2s4-1" target="_blank" rel="noopener">Buka di Figma ↗</a>
+        </div>
+      </section>
+
+      <!-- ===== 5. TEST (Cicip Rasa) ===== -->
+      <section id="test">
+        <div class="pad">
+          <div class="sh rv">
+            <div class="step">5</div>
+            <h2>Cicip Rasa <span class="tag">TEST</span></h2>
+          </div>
+          <p class="lead rv">
+            Fokus pengujian: apakah pengguna yang jarang memakai aplikasi resep bisa memahami alur
+            membaca, memasak, dan menulis resep di Saji.
+          </p>
+          <div class="cols" style="align-items: start">
+            <div class="rv">
+              <div class="frame">
+                <div class="shot" data-src="img/testing-1.jpg" data-label="Sesi testing 1"></div>
+              </div>
+              <div class="frame" style="margin-top: 30px">
+                <div class="shot" data-src="img/testing-2.jpg" data-label="Sesi testing 2"></div>
+              </div>
+              <p class="cap">
+                Naila Zahra Yasmine <small>· 19 th</small><br />Angelis Nasta <small>· 19 th</small><br />
+                <small>Keduanya jarang menggunakan aplikasi resep</small>
+              </p>
+            </div>
+            <div class="box rv">
+              <h4>Metode Testing</h4>
+              <ul>
+                <li><b>Metode:</b> Qualitative testing</li>
+                <li><b>Teknik:</b> Task-based testing + wawancara singkat</li>
+                <li><b>Responden:</b> 2 orang</li>
+              </ul>
+              <h4 style="margin-top: 18px">Task yang Diuji</h4>
+              <div class="chk"><i style="background: var(--honey)">1</i><span>Mencari resep dengan filter</span><em>Pembaca</em></div>
+              <div class="chk"><i style="background: var(--honey)">2</i><span>Membuka detail resep &amp; mode masak</span><em>Pembaca</em></div>
+              <div class="chk"><i style="background: var(--honey)">3</i><span>Masuk &amp; menulis resep</span><em>Penulis</em></div>
+              <div class="chk"><i style="background: var(--honey)">4</i><span>Melihat statistik penulis</span><em>Penulis</em></div>
+              <div class="chk"><i style="background: var(--honey)">5</i><span>Mengakses halaman sesuai peran</span><em>Semua peran</em></div>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="rv">
+              <h3 style="margin-bottom: 14px">Temuan dari testing</h3>
+              <div class="bubble">Rating per resep belum ditampilkan di halaman statistik penulis.</div>
+              <div class="bubble">Alur tiap peran terasa janggal: pembaca, pengguna login, dan penulis belum dipisahkan.</div>
+            </div>
+            <div class="rv">
+              <div class="score">2<small>temuan utama<br />sudah diperbaiki</small></div>
+            </div>
+          </div>
+          <h3 class="rv" style="margin: 40px 0 0; font-size: 28px">Sebelum &amp; Sesudah Revisi</h3>
+          <div class="cols">
+            <div class="box rv">
+              <h4>Temuan 1 · Rating per resep</h4>
+              <p><b style="color: #823F0D">Before:</b> rating per resep tidak ada di statistik penulis.</p>
+              <p style="margin-top: 8px"><b style="color: #355865">After:</b> hasil statistik rating dimasukkan ke frame Statistik.</p>
+              <div class="frame" style="margin-top: 20px; max-width: 300px">
+                <div class="shot" data-src="img/after-statistik.jpg" data-label="After: Statistik Penulis"></div>
+              </div>
+            </div>
+            <div class="box rv">
+              <h4>Temuan 2 · Alur per peran</h4>
+              <p><b style="color: #823F0D">Before:</b> alur per peran terasa aneh, user pembaca, user login, dan penulis tidak dipisahkan.</p>
+              <p style="margin-top: 8px"><b style="color: #355865">After:</b> alur dipisah per peran. Pembaca tidak bisa mengakses frame tertentu, dan diarahkan ke gerbang masuk.</p>
+              <div class="frame" style="margin-top: 20px; max-width: 300px">
+                <div class="shot" data-src="img/after-peran.jpg" data-label="After: gerbang masuk untuk pembaca"></div>
+              </div>
+            </div>
+          </div>
+          <div class="box rv" style="margin-top: 30px; background: #BCD0D0">
+            <h4 style="color: var(--ink)">Kesimpulan</h4>
+            <p>
+              Prototype Saji bisa diuji oleh pengguna yang jarang memakai aplikasi resep. Testing
+              menemukan dua hal yang perlu diperbaiki, yaitu rating per resep di statistik penulis
+              dan pemisahan alur untuk tiap peran. Keduanya sudah direvisi. Pengembangan berikutnya
+              bisa menguji dengan lebih banyak responden, terutama penulis resep.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROFIL PEMBUAT ===== -->
+      <section class="band">
+        <div class="pad chef rv">
+          <div class="frame">
+            <div class="shot" data-src="img/foto.jpg" data-label="foto.jpg"></div>
+          </div>
+          <div>
+            <h2 style="font-size: 44px; margin-bottom: 8px">Silfina Nur Fadilah</h2>
+            <p style="margin-bottom: 12px">
+              Cipi · 254311007 · 3A TRPL<br />Politeknik Negeri Madiun
+            </p>
+            <a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FOOTER ===== -->
+      <footer>Dimasak dengan ♥ oleh Silfina Nur Fadilah<b>Saji</b></footer>
+    </main>
+    <div id="lb"><img alt="" /></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      // Helper: ambil elemen
+      var $ = function (s) {
+        return document.querySelectorAll(s);
+      };
+      /* ===== PALET UI KIT (kode asli) + TICKER ===== */
+      var PALETTE = {
+        Primary: ["#E8ECED", "#CAD3D7", "#ACBAC0", "#8EA2A9", "#708992", "#53707C", "#355865", "#173F4E", "#09191F"],
+        Secondary: ["#FCF7E6", "#F4E3AC", "#ECD073", "#E5BD39", "#DDAA00", "#BC9100", "#9B7700", "#7A5E00", "#584400"],
+        Accent: ["#F6EEE7", "#E6CEBC", "#D6AF92", "#C69067", "#B6703C", "#A65111", "#823F0D", "#5E2E0A", "#3A1C06"],
+        Neutral: ["#F3F7F7", "#D7E3E3", "#BCD0D0", "#A0BDBD", "#85AAAA", "#6A8888", "#506666", "#354444", "#1B2222"],
+        Earth: ["#F2EFEC", "#DAD2C9", "#C3B4A6", "#AB9783", "#947A60", "#7C5D3D", "#614930", "#463523", "#2B2115"],
+      };
+      document.getElementById("pal").innerHTML = Object.keys(PALETTE).map(function (k) {
+        return "<h4>" + k + "</h4><div>" + PALETTE[k].map(function (c, i) {
+          return '<span style="background:' + c + ";color:" + (i > 4 ? "#fff" : "#09191F") + '">' + k[0] + "-" + (i + 1) + "00<br>" + c + "</span>";
+        }).join("") + "</div>";
+      }).join("");
+      var tk = "Empathize<span>✦</span>Define<span>✦</span>Ideate<span>✦</span>Prototype<span>✦</span>Test<span>✦</span>";
+      document.getElementById("tk").innerHTML = tk + tk + tk + tk;
+
+      /* ===== ISI LINK FIGMA DI SINI (kosongkan '' kalau pakai gambar) ===== */
+      var FIGMA = {
+        "empathize-board": "https://www.figma.com/board/toewsv1s0qRi3Jxvb08Ulc/UI-UX?node-id=240-384&t=6hhGIYO7n1NqRTHx-0",
+        persona: "",
+        "empathy-map": "",
+        brainstorming: "",
+        voting: "",
+        wireframe: "",
+        wireflow: "https://www.figma.com/design/HSmqYyL3SAQgRdka8f2Hz7/WIREFLOW?node-id=113-2641&t=tu5qDC1tGLxKSEGy-1",
+        ia: "",
+        uikit: "https://www.figma.com/design/nqjlwTuC1tADaBIduBYfKX/Untitled?node-id=0-1&t=lU69NKu8JP82i2s4-1",
+        "ui-1": "",
+        "ui-2": "",
+        "ui-3": "",
+        "ui-4": "",
+        "ui-5": "",
+        "ui-6": "",
+        prototype: "https://www.figma.com/design/nqjlwTuC1tADaBIduBYfKX/Untitled?node-id=0-1&t=lU69NKu8JP82i2s4-1",
+      };
+      // Pasang gambar ke setiap slot .shot (embed Figma hanya dimuat kalau tombolnya diklik)
+      $(".shot[data-src]").forEach(function (el) {
+        var key = el.dataset.src.replace(/^.*\//, "").replace(/\.\w+$/, ""),
+          link = FIGMA[key];
+        var i = new Image();
+        i.alt = el.dataset.label;
+        i.loading = "lazy";
+        i.onerror = function () {
+          var d = document.createElement("div");
+          d.className = "ph";
+          d.textContent = link ? "Gambar belum ada. Pakai tombol di bawah untuk membuka Figma." : "Taruh gambar: " + el.dataset.src;
+          i.replaceWith(d);
+          el.style.cursor = "default";
+        };
+        i.src = el.dataset.src;
+        el.appendChild(i);
+        if (!link) return;
+        var bar = document.createElement("p");
+        bar.className = "cap";
+        bar.innerHTML =
+          '<a href="' + link + '" target="_blank" rel="noopener">Buka di Figma ↗</a> &nbsp;·&nbsp; ' +
+          '<button type="button" style="font:inherit;cursor:pointer;background:none;border:0;text-decoration:underline">Muat tampilan interaktif</button>';
+        el.insertAdjacentElement("afterend", bar);
+        bar.querySelector("button").onclick = function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(link);
+          f.allowFullscreen = true;
+          el.innerHTML = "";
+          el.appendChild(f);
+          el.classList.add("fg");
+          this.remove();
+        };
+      });
+      // Tombol panah untuk baris geser horizontal (data-row = id baris, data-d = arah)
+      $(".arr").forEach(function (btn) {
+        btn.onclick = function () {
+          var row = document.getElementById(btn.dataset.row);
+          row.scrollBy({ left: btn.dataset.d * Math.min(row.clientWidth * 0.85, 620), behavior: "smooth" });
+        };
+      });
+      // Animasi muncul saat di-scroll
+      var io = new IntersectionObserver(
+        function (e) {
+          e.forEach(function (x) {
+            if (x.isIntersecting) {
+              x.target.classList.add("in");
+              io.unobserve(x.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      $(".rv").forEach(function (el) {
+        io.observe(el);
+      });
+      // Sidebar: tandai menu sesuai posisi scroll
+      var links = $(".side a"),
+        secs = ["top", "empathize", "define", "ideate", "prototype", "test"];
+      addEventListener("scroll", function () {
+        var y = scrollY + 200,
+          k = 0;
+        secs.forEach(function (id, i) {
+          if (document.getElementById(id).offsetTop <= y) k = i;
+        });
+        links.forEach(function (a, i) {
+          a.classList.toggle("on", i == k);
+        });
+      });
+      // Lightbox: klik gambar untuk zoom
+      var lb = document.getElementById("lb");
+      document.addEventListener("click", function (e) {
+        var s = e.target.closest(".shot");
+        if (s && s.querySelector("img")) {
+          lb.firstChild.src = s.querySelector("img").src;
+          lb.classList.add("on");
+        } else if (e.target.closest("#lb")) lb.classList.remove("on");
+      });
+    </script>
+  </body>
+</html>
