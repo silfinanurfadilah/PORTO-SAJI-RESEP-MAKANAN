@@ -6,7 +6,7 @@
     <title>Saji – Portofolio UI/UX Silfina Nur Fadilah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Roboto:wght@400;500;700&family=Fraunces:ital,wght@0,800;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -19,7 +19,8 @@
         --olive: #7c5d3d;
         --slate: #85aaaa;
         --berry: #173f4e;
-        --sh: 6px 6px 0 var(--ink);
+        --sh: 6px 6px 0 var(--shd);
+        --shd: #173f4e;
       }
       /* ===== RESET & DASAR ===== */
       * {
@@ -69,7 +70,7 @@
         border-radius: 16px;
         padding: 8px;
         margin-bottom: 18px;
-        box-shadow: 4px 4px 0 var(--ink);
+        box-shadow: 4px 4px 0 var(--shd);
       }
       .logo img {
         width: 100%;
@@ -102,7 +103,7 @@
         border-color: var(--ink);
         background: var(--honey);
         color: var(--ink);
-        box-shadow: 3px 3px 0 var(--ink);
+        box-shadow: 3px 3px 0 var(--shd);
       }
       .side a:hover b,
       .side a.on b {
@@ -193,7 +194,7 @@
         border: 3px solid var(--ink);
         border-radius: 40px;
         padding: 12px 26px;
-        box-shadow: 4px 4px 0 var(--ink);
+        box-shadow: 4px 4px 0 var(--shd);
         transition: 0.15s;
         margin: 0 8px 8px 0;
       }
@@ -202,7 +203,7 @@
       }
       .btn:hover {
         transform: translate(3px, 3px);
-        box-shadow: 1px 1px 0 var(--ink);
+        box-shadow: 1px 1px 0 var(--shd);
       }
       .stick {
         position: absolute;
@@ -219,7 +220,7 @@
         font-size: 13px;
         line-height: 1.2;
         transform: rotate(12deg);
-        box-shadow: 4px 4px 0 var(--ink);
+        box-shadow: 4px 4px 0 var(--shd);
         animation: wob 4s ease-in-out infinite alternate;
       }
       @keyframes wob {
@@ -241,7 +242,7 @@
         border-radius: 34px;
         background: #000;
         overflow: hidden;
-        box-shadow: 10px 10px 0 var(--ink);
+        box-shadow: 10px 10px 0 var(--shd);
         aspect-ratio: 9/19;
       }
       /* Layar di dalam HP: proporsi asli, bisa di-scroll */
@@ -317,7 +318,7 @@
         background: var(--brown);
         color: #fff;
         border: 3px solid var(--ink);
-        box-shadow: 4px 4px 0 var(--ink);
+        box-shadow: 4px 4px 0 var(--shd);
         display: grid;
         place-items: center;
         font:
@@ -776,8 +777,107 @@
       .strip-h h3 { font: 900 clamp(22px, 3.4vw, 32px) "Lato", sans-serif; }
       .strip-h small { font: 700 14px "Roboto", sans-serif; color: var(--olive); margin-left: 8px; }
       .arrows { display: flex; gap: 10px; flex: none; }
-      .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: var(--honey); color: var(--ink); font: 900 20px "Lato", sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: 0.15s; }
-      .arrows button:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+      .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: var(--honey); color: var(--ink); font: 900 20px "Lato", sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--shd); transition: 0.15s; }
+      .arrows button:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shd); }
+
+      /* ===== SKALA TIPOGRAFI (ukuran teks seragam) ===== */
+      body { font-size: 17px; line-height: 1.7; }
+      h3 { font: 900 clamp(24px, 3vw, 30px) / 1.2 "Lato", sans-serif; }
+      .lead { font-size: 19px; line-height: 1.65; max-width: 640px; }
+      .note { font-size: 18px; line-height: 1.55; }
+      .stick { font-size: 14px; }
+      .side a { font-size: 15px; }
+      .side a b, .side small { font-size: 13px; }
+      .card-meta small { font-size: 12px; }
+      .card-meta b { font-size: 19px; }
+      .tag { font-size: 13px; }
+      .sticky { font-size: 17px; line-height: 1.55; }
+      .sticky h4, .box h4 { font-size: 14px; letter-spacing: 0.1em; }
+      .box, .box p, .box li { font-size: 16.5px; }
+      .cap { font-size: 15px; }
+      .cap small { font-size: 13.5px; }
+      .chips span { font-size: 15px; }
+      .hmw div { font-size: 18px; line-height: 1.5; }
+      .ps { font-size: clamp(26px, 4vw, 42px); }
+      .chk em, .ba em { font-size: 13px; }
+      .ph { font-size: 13px; }
+      .pal span { font-size: 11.5px; }
+      .tick div { font-size: 24px; }
+      @media (max-width: 700px) { body { font-size: 16px; } .lead { font-size: 17.5px; } }
+
+      /* ===== GAMBAR LEBAR (board FigJam): geser ke samping ===== */
+      .shot.wide { overflow-x: auto; }
+      .shot.wide img { width: auto; min-width: 1700px; max-width: none; }
+
+      /* =====================================================
+         POLES ESTETIK: lembut, berwarna, tetap bergaya kartu resep
+         ===================================================== */
+      ::selection { background: var(--honey); color: var(--ink); }
+      h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 800; letter-spacing: -0.02em; }
+      .hero h1 { font-size: clamp(64px, 11vw, 150px); }
+      .sh h2 { line-height: 1.02; }
+
+      /* sidebar bergradasi */
+      .side { background: linear-gradient(180deg, var(--berry) 0%, #0f2c37 100%); }
+      .side a { border-radius: 14px; }
+
+      /* sudut lebih membulat, bayangan berwarna, efek mengangkat */
+      .box, .frame, .note, .card-meta, details { border-radius: 24px; }
+      .box, .frame, .sticky, .note, .hmw div, details { transition: transform 0.35s, box-shadow 0.35s; }
+      .box:hover, .frame:hover { transform: translateY(-5px) rotate(-0.3deg); box-shadow: 9px 11px 0 var(--shd); }
+      .shot { border-radius: 16px; }
+      .btn { box-shadow: 4px 4px 0 var(--shd); }
+
+      /* hiasan di belakang HP pada hero */
+      .herophone::before { content: ""; position: absolute; z-index: -1; inset: -50px -40px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, var(--s300) 0%, var(--s200) 45%, transparent 70%); }
+      .herophone::after { content: ""; position: absolute; z-index: -1; width: 150px; height: 150px; right: -70px; bottom: 30px;
+        border-radius: 50%; border: 3px dashed var(--a500); animation: spin 28s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* tepi section berbentuk tenda (scallop) */
+      .band { --bandc: var(--honey); border-block: 0; position: relative; }
+      .band.b { --bandc: var(--berry); --shd: var(--ink); }
+      .band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; height: 16px; z-index: 2; pointer-events: none; }
+      .band::before { top: -15px; background: radial-gradient(circle at 16px 16px, var(--bandc) 15px, transparent 15.5px) 0 0 / 32px 16px repeat-x; }
+      .band::after { bottom: -15px; background: radial-gradient(circle at 16px 0, var(--bandc) 15px, transparent 15.5px) 0 0 / 32px 16px repeat-x; }
+
+      /* judul tahap: lingkaran angka lebih halus */
+      .step { background: linear-gradient(145deg, var(--a500), var(--a700)); }
+      .tag { background: var(--n300); letter-spacing: 0.08em; }
+
+      /* sticky note punya "selotip" kecil */
+      .sticky { position: relative; }
+      .sticky::before { content: ""; position: absolute; top: -12px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(-3deg);
+        background: rgba(221, 170, 0, 0.7); border-radius: 4px; }
+
+      /* palet dan ticker */
+      .tick { background: linear-gradient(90deg, var(--a600), var(--a700)); }
+      .pal span { border-radius: 14px; }
+
+      /* scrollbar */
+      * { scrollbar-width: thin; scrollbar-color: var(--a500) transparent; }
+      a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; }
+
+      /* ===== TICKER BERJALAN (2 pita, arah berlawanan, dengan efek) ===== */
+      .ticks { position: relative; z-index: 3; margin: 36px 0 56px; padding: 22px 0; overflow: hidden; }
+      .tk { display: block; white-space: nowrap; overflow: hidden; padding: 12px 0; border-block: 3px solid var(--ink); }
+      .tk1 { background: var(--berry); color: var(--cream); transform: rotate(-1.6deg); box-shadow: 0 7px 0 var(--a600); }
+      .tk2 { background: var(--honey); color: var(--ink); transform: rotate(1.2deg); margin-top: -12px; }
+      .tk .run { display: inline-block; animation: tkl 36s linear infinite; font: 900 clamp(26px, 4vw, 42px) / 1.2 "Lato", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+      .tk2 .run { animation-name: tkr; animation-duration: 42s; }
+      .tk:hover .run { animation-play-state: paused; }
+      .tk b { font-weight: 900; }
+      .tk1 b { text-shadow: 3px 3px 0 var(--a600); }
+      .tk2 b { text-shadow: 3px 3px 0 var(--s300); }
+      .tk b.o { color: transparent; -webkit-text-stroke: 1.5px currentColor; text-shadow: none; }
+      .tk1 b.o { -webkit-text-stroke-color: var(--honey); }
+      .tk i { display: inline-block; font-style: normal; margin: 0 26px; animation: spin 6s linear infinite; }
+      .tk1 i { color: var(--honey); }
+      .tk2 i { color: var(--berry); }
+      @keyframes tkl { to { transform: translateX(-50%); } }
+      @keyframes tkr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+      @media (prefers-reduced-motion: reduce) { .tk .run, .tk i { animation: none; } }
     </style>
   </head>
   <body>
@@ -830,7 +930,10 @@
         <div><small>Peran</small><b>UI/UX Designer</b></div>
       </div>
 
-      <div class="tick"><div id="tk"></div></div>
+      <div class="ticks" aria-hidden="true">
+        <div class="tk tk1"><div class="run"><b>Empathize</b><i>✦</i><b class="o">Define</b><i>✦</i><b>Ideate</b><i>✦</i><b class="o">Prototype</b><i>✦</i><b>Test</b><i>✦</i><b>Empathize</b><i>✦</i><b class="o">Define</b><i>✦</i><b>Ideate</b><i>✦</i><b class="o">Prototype</b><i>✦</i><b>Test</b><i>✦</i><b>Empathize</b><i>✦</i><b class="o">Define</b><i>✦</i><b>Ideate</b><i>✦</i><b class="o">Prototype</b><i>✦</i><b>Test</b><i>✦</i><b>Empathize</b><i>✦</i><b class="o">Define</b><i>✦</i><b>Ideate</b><i>✦</i><b class="o">Prototype</b><i>✦</i><b>Test</b><i>✦</i></div></div>
+        <div class="tk tk2"><div class="run"><b>Resep Hemat</b><i>✦</i><b class="o">Takaran Otomatis</b><i>✦</i><b>Mode Masak Suara</b><i>✦</i><b class="o">Biaya per Porsi</b><i>✦</i><b>Saji</b><i>✦</i><b>Resep Hemat</b><i>✦</i><b class="o">Takaran Otomatis</b><i>✦</i><b>Mode Masak Suara</b><i>✦</i><b class="o">Biaya per Porsi</b><i>✦</i><b>Saji</b><i>✦</i><b>Resep Hemat</b><i>✦</i><b class="o">Takaran Otomatis</b><i>✦</i><b>Mode Masak Suara</b><i>✦</i><b class="o">Biaya per Porsi</b><i>✦</i><b>Saji</b><i>✦</i><b>Resep Hemat</b><i>✦</i><b class="o">Takaran Otomatis</b><i>✦</i><b>Mode Masak Suara</b><i>✦</i><b class="o">Biaya per Porsi</b><i>✦</i><b>Saji</b><i>✦</i></div></div>
+      </div>
 
       <!-- ===== KENAPA SAJI ===== -->
       <section class="pad rv">
@@ -882,10 +985,10 @@
                 <div
                   class="shot"
                   data-src="img/wawancara-4.jpg"
-                  data-label="Wawancara Rosida"
+                  data-label="Wawancara Rosida (ibu rewang)"
                 ></div>
               </div>
-              <p class="cap">Rosida</p>
+              <p class="cap">Rosida <small>· ibu rewang, membantu tetangga saat masak besar</small></p>
             </div>
           </div>
           <details style="margin-top: 30px" class="rv">
@@ -947,7 +1050,7 @@
           <details style="margin-top: 30px" class="rv">
             <summary>Board FigJam lengkap (interaktif)</summary>
             <div class="dbody">
-              <div class="shot" data-src="img/empathize-board.jpg" data-label="Board FigJam"></div>
+              <div class="shot wide" data-src="img/empathize-board.jpg" data-label="Board FigJam"></div>
             </div>
           </details>
           <details class="rv">
@@ -1122,6 +1225,17 @@
             Prototype high-fidelity di Figma, lengkap dengan semua frame per alur peran (pembaca, pengguna login, penulis). Klik gambar untuk zoom.
           </p>
         </div>
+        <div class="pad" style="padding-top: 0; padding-bottom: 10px">
+          <div class="box rv" style="color: var(--ink)">
+            <h4>Coba prototype interaktif</h4>
+            <p>Klik layar seperti di aplikasi sungguhan lewat mode <b>Present</b> Figma.</p>
+            <p style="margin-top: 16px">
+              <a class="btn" href="https://www.figma.com/proto/nqjlwTuC1tADaBIduBYfKX/Untitled?node-id=1-2&p=f&t=mYvshHAyQSkH8tZ4-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4004&show-proto-sidebar=1" target="_blank" rel="noopener">Buka Prototype (Present) ↗</a>
+              <button type="button" class="btn w" id="loadProto" style="cursor: pointer; font: inherit; font-weight: 700">Muat di halaman ini</button>
+            </p>
+            <div id="protoFrame"></div>
+          </div>
+        </div>
         <div class="pad" style="padding-top: 0">
           <div class="gal" style="grid-template-columns: 1fr; gap: 40px; margin-top: 0">
             <div class="rv">
@@ -1187,15 +1301,13 @@
           <div class="cols" style="align-items: start">
             <div class="rv">
               <div class="frame">
-                <div class="shot" data-src="img/testing-1.jpg" data-label="Sesi testing 1"></div>
+                <div class="shot" data-src="img/testing-1.jpg" data-label="Sesi testing Naila Zahra Yasmine"></div>
               </div>
-              <div class="frame" style="margin-top: 30px">
-                <div class="shot" data-src="img/testing-2.jpg" data-label="Sesi testing 2"></div>
+              <p class="cap">Naila Zahra Yasmine <small>· 19 th · jarang menggunakan aplikasi resep</small></p>
+              <div class="frame" style="margin-top: 34px">
+                <div class="shot" data-src="img/testing-2.jpg" data-label="Sesi testing Angelis Nasta"></div>
               </div>
-              <p class="cap">
-                Naila Zahra Yasmine <small>· 19 th</small><br />Angelis Nasta <small>· 19 th</small><br />
-                <small>Keduanya jarang menggunakan aplikasi resep</small>
-              </p>
+              <p class="cap">Angelis Nasta <small>· 19 th · jarang menggunakan aplikasi resep</small></p>
             </div>
             <div class="box rv">
               <h4>Metode Testing</h4>
@@ -1212,32 +1324,37 @@
               <div class="chk"><i style="background: var(--honey)">5</i><span>Mengakses halaman sesuai peran</span><em>Semua peran</em></div>
             </div>
           </div>
+          <h3 class="rv" style="margin: 50px 0 6px">Feedback pengguna</h3>
+          <p class="rv" style="margin-bottom: 10px">Dua pertanyaan wawancara singkat setelah mencoba task. Jawaban berupa ringkasan.</p>
           <div class="cols">
-            <div class="rv">
-              <h3 style="margin-bottom: 14px">Temuan dari testing</h3>
-              <div class="bubble">Rating per resep belum ditampilkan di halaman statistik penulis.</div>
-              <div class="bubble">Alur tiap peran terasa janggal: pembaca, pengguna login, dan penulis belum dipisahkan.</div>
+            <div class="box rv">
+              <h4>Q1</h4>
+              <p><b>Bagian mana yang menurutmu masih kurang lengkap?</b></p>
+              <p style="margin-top: 8px">Rating per resep belum ada di halaman statistik penulis.</p>
             </div>
-            <div class="rv">
-              <div class="score">2<small>temuan utama<br />sudah diperbaiki</small></div>
+            <div class="box rv">
+              <h4>Q2</h4>
+              <p><b>Bagian mana yang paling membingungkan?</b></p>
+              <p style="margin-top: 8px">Alur tiap peran. Pembaca, pengguna login, dan penulis belum dipisahkan, sehingga alurnya terasa janggal.</p>
             </div>
           </div>
-          <h3 class="rv" style="margin: 40px 0 0; font-size: 28px">Sebelum &amp; Sesudah Revisi</h3>
+          <h3 class="rv" style="margin: 50px 0 6px">Temuan &amp; revisi</h3>
+          <p class="rv" style="margin-bottom: 10px">Dua temuan utama dari testing, beserta perbaikan yang sudah dikerjakan.</p>
           <div class="cols">
             <div class="box rv">
               <h4>Temuan 1 · Rating per resep</h4>
-              <p><b style="color: #823F0D">Before:</b> rating per resep tidak ada di statistik penulis.</p>
-              <p style="margin-top: 8px"><b style="color: #355865">After:</b> hasil statistik rating dimasukkan ke frame Statistik.</p>
+              <p><b style="color: #823F0D">Sebelum:</b> Rating per resep tidak ada di statistik penulis.</p>
+              <p style="margin-top: 8px"><b style="color: #355865">Sesudah:</b> Hasil statistik rating dimasukkan ke frame Statistik.</p>
               <div class="frame" style="margin-top: 20px; max-width: 300px">
-                <div class="shot" data-src="img/after-statistik.jpg" data-label="After: Statistik Penulis"></div>
+                <div class="shot" data-src="img/after-statistik.jpg" data-label="Sesudah: Statistik Penulis"></div>
               </div>
             </div>
             <div class="box rv">
               <h4>Temuan 2 · Alur per peran</h4>
-              <p><b style="color: #823F0D">Before:</b> alur per peran terasa aneh, user pembaca, user login, dan penulis tidak dipisahkan.</p>
-              <p style="margin-top: 8px"><b style="color: #355865">After:</b> alur dipisah per peran. Pembaca tidak bisa mengakses frame tertentu, dan diarahkan ke gerbang masuk.</p>
+              <p><b style="color: #823F0D">Sebelum:</b> Alur per peran terasa janggal karena pembaca, pengguna login, dan penulis tidak dipisahkan.</p>
+              <p style="margin-top: 8px"><b style="color: #355865">Sesudah:</b> Alur dipisah per peran. Pembaca tidak bisa mengakses frame tertentu dan diarahkan ke gerbang masuk.</p>
               <div class="frame" style="margin-top: 20px; max-width: 300px">
-                <div class="shot" data-src="img/after-peran.jpg" data-label="After: gerbang masuk untuk pembaca"></div>
+                <div class="shot" data-src="img/after-peran.jpg" data-label="Sesudah: gerbang masuk untuk pembaca"></div>
               </div>
             </div>
           </div>
@@ -1255,16 +1372,13 @@
 
       <!-- ===== PROFIL PEMBUAT ===== -->
       <section class="band">
-        <div class="pad chef rv">
-          <div class="frame">
-            <div class="shot" data-src="img/foto.jpg" data-label="foto.jpg"></div>
-          </div>
+        <div class="pad chef rv" style="flex-direction: column; text-align: center">
           <div>
-            <h2 style="font-size: 44px; margin-bottom: 8px">Silfina Nur Fadilah</h2>
-            <p style="margin-bottom: 12px">
-              Cipi · 254311007 · 3A TRPL<br />Politeknik Negeri Madiun
+            <h2 style="font-size: clamp(40px, 7vw, 80px); margin-bottom: 14px">Silfina Nur Fadilah</h2>
+            <p style="margin-bottom: 16px">
+              254311007 · 3A TRPL<br />Politeknik Negeri Madiun
             </p>
-            <a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a>
+            <a href="https://www.linkedin.com/in/silfina-nur-fadilah-34060b384/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/slfnfdlh/?hl=en" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/silfinanurfadilah" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </section>
@@ -1293,8 +1407,6 @@
           return '<span style="background:' + c + ";color:" + (i > 4 ? "#fff" : "#09191F") + '">' + k[0] + "-" + (i + 1) + "00<br>" + c + "</span>";
         }).join("") + "</div>";
       }).join("");
-      var tk = "Empathize<span>✦</span>Define<span>✦</span>Ideate<span>✦</span>Prototype<span>✦</span>Test<span>✦</span>";
-      document.getElementById("tk").innerHTML = tk + tk + tk + tk;
 
       /* ===== ISI LINK FIGMA DI SINI (kosongkan '' kalau pakai gambar) ===== */
       var FIGMA = {
@@ -1355,6 +1467,20 @@
           row.scrollBy({ left: btn.dataset.d * Math.min(row.clientWidth * 0.85, 620), behavior: "smooth" });
         };
       });
+      // Animasi muncul berurutan: tiap elemen sedikit tertunda
+      $(".rv").forEach(function (el, i) {
+        el.style.transitionDelay = (i % 3) * 0.08 + "s";
+      });
+      // Prototype Figma: muat di halaman hanya kalau tombol diklik
+      document.getElementById("loadProto").onclick = function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent("https://www.figma.com/proto/nqjlwTuC1tADaBIduBYfKX/Untitled?node-id=1-2&p=f&t=mYvshHAyQSkH8tZ4-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4004&show-proto-sidebar=1");
+        f.allowFullscreen = true;
+        f.style.cssText = "width:100%;height:760px;border:3px solid var(--ink);border-radius:18px;margin-top:20px;background:#fff";
+        document.getElementById("protoFrame").appendChild(f);
+        this.remove();
+      };
+
       // Animasi muncul saat di-scroll
       var io = new IntersectionObserver(
         function (e) {
